@@ -1,0 +1,73 @@
+<!DOCTYPE html> <!-- This document uses HTML5 -->
+<html lang="en"> <!-- Language = English -->
+    <head>
+        <meta charset="UTF-8" /> <!-- UTF-8 = special characters (accents, symbols, etc.) -->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- Page adapts automatically to screen size (PC, smartphone, etc.) -->
+        <title>Study Planner</title> 
+        <!--withdraw the style document-->
+        <link rel="stylesheet" href="style.css"> <!--rel=stylesheet means that that's a style document, while href=style.css specify the name of the document wich must be whitdrawn-->
+    </head>
+    <body>
+        <h1>Study Planner</h1>
+        <p>Track your daily study task and stay organized.</p>
+
+        <input id="task-input" type="text" placeholder="Add a new task..." /> <!-- Creates a text box; placeholder shows a guide text -->
+        <button id="add-btn" type="button">Add</button> <!-- Creates a clickable button with the text "Add" -->
+
+        <ul id="task-list"></ul> <!-- Creates an unordered list -->
+
+        <script>
+            // 1. Grab the HTML elements using their IDs
+            const taskInput = document.getElementById("task-input");
+            const addBtn = document.getElementById("add-btn");
+            const taskList = document.getElementById("task-list");
+
+            // 2. Define what happens when the user adds a task
+            function addTask() { // Creates a function which activates when called
+                const text = taskInput.value.trim();
+
+                // Do nothing if the input is empty
+                if (text === "") {
+                    return;
+                }
+
+                // Create a new list item <li>
+                const li = document.createElement("li");
+                
+                // Create checkbox, text and elimination button
+                const checkbox = document.createElement("input");
+                checkbox.type = "checkbox";
+                const taskText = document.createElement("span");
+                taskText.textContent = text;
+                const deleteBtn = document.createElement("button");
+                deleteBtn.type = "button";
+                deleteBtn.textContent = "Delete";
+
+                // What happens when the user interacts with the checkbox or with the delete button
+                checkbox.addEventListener("change", function () {
+                    if (checkbox.checked) {
+                        taskText.style.textDecoration = "line-through";
+                    } else {
+                        taskText.style.textDecoration = "none";
+                    }
+                });
+                deleteBtn.addEventListener("click", function () {
+                    li.remove();
+                });
+
+                // Show the elements on the screen in the correct order
+                li.appendChild(checkbox); // insert checkbox in li
+                li.appendChild(taskText); // insert taskText in li
+                li.appendChild(deleteBtn); // insert deleteBtn in li
+                taskList.appendChild(li); // grab li and connect it to ul (id="task-list")
+
+                // Clear the input box and put the cursor back inside it
+                taskInput.value = "";
+                taskInput.focus();
+            }
+
+            // 3. Run addTask when the button is clicked
+            addBtn.addEventListener("click", addTask);
+        </script>
+    </body>
+</html>

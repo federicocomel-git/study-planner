@@ -1,0 +1,73 @@
+body {
+    font-family: 'Segoe UI',    Tahoma, Geneva, Verdana, sans-serif; /*changhe the main font*/
+    color:#333;
+    max-width: 500px; /*set max width of the content at 500px*/
+    margin:50px auto; /*automaticalyy centers the content with 50px from below and from above */
+    padding: 25px;  /*leave 25px between the text and the board edge*/
+    border:1px solid #e0e0e0; 
+    border-radius:12px; /*round the corners of the board*/
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08); /*add a soft shadow at the board*/
+}
+
+/*Set the style of the input box*/
+#task-input {
+    width:72%;
+    padding:10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+/*Set the style of the Add button*/
+#add-btn {
+    padding: 10px 18px;
+    background-color: #2ecc71;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-left: 6px;
+}
+
+/* Hover effect on Add button */
+#add-btn:hover {
+    background-color: #27ae60;
+}
+
+/* Remove default bullets and spacing from the list */
+#task-list {
+    list-style-type: none;
+    padding: 0;
+    margin-top: 25px;
+}
+
+/* Align checkbox, task text, and Delete button on one row */
+#task-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 8px;
+    border-bottom: 1px solid #eee;
+}
+
+/* Let the task text take the middle space */
+#task-list li span {
+    flex-grow: 1;
+    margin: 0 12px;
+    font-size: 16px;
+}
+
+/* Style the Delete button */
+#task-list li button {
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#task-list li button:hover {
+    background-color: #c0392b;
+}
